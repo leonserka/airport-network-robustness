@@ -30,7 +30,7 @@ py -X utf8 .\ponovi_slucajno.py
 | Skripta | Što radi |
 | --- | --- |
 | `pregled_podataka.py` | Prebrojava luke i rute te provjerava jesu li ID-jevi polazišta i odredišta u popisu luka. |
-| `izgradi_graf.py` | Od prihvaćenih izravnih ruta gradi neusmjereni, netežinski graf i ispisuje broj vrhova i bridova. |
+| `izgradi_graf.py` | Od prihvaćenih izravnih ruta gradi neusmjereni, netežinski graf, ispisuje broj vrhova i bridova te crta `mreza_zracnih_luka.png`. |
 | `mjere_mreze.py` | Računa mjere mreže i sprema `raspodjela_stupnjeva.png`. |
 | `slucajne_mreze.py` | Generira 100 mreža G(n, m). Procjenjuje udaljenost BFS-om iz 100 polazišta i računa grupiranje. Sprema `rezultati_slucajnih_mreza.csv`. |
 | `histogrami_slucajnih_mreza.py` | Čita prethodni CSV i crta `histogram_udaljenost.png` i `histogram_grupiranje.png`. |
@@ -38,7 +38,7 @@ py -X utf8 .\ponovi_slucajno.py
 | `simulacija_uklanjanja.py` | Uspoređuje Union–Find i NetworkX korak po korak na tri redoslijeda uklanjanja, ispisuje pragove i vremena te sprema `krivulje_robusnosti.png`. |
 | `ponovi_slucajno.py` | Ponavlja slučajno uklanjanje za sjemena 42–61 i sprema `pragovi_slucajnog_uklanjanja.csv`. |
 
-Skripte čitaju podatke iz `data/` i spremaju CSV-ove i PNG slike u `datoteke/`. Ponovnim pokretanjem skripte pripadajući se rezultati ponovno zapisuju. U istoj su mapi [prikaz cijele mreže](datoteke/mreza_zracnih_luka.png) i [Word izvještaj](datoteke/Graf_algoritmi_seminar_Leon_Serka_provjera_algoritma.docx).
+Skripte čitaju podatke iz `data/` i spremaju CSV-ove i PNG slike u `datoteke/`. Ponovnim pokretanjem skripte pripadajući se rezultati ponovno zapisuju. U istoj su mapi [prikaz cijele mreže](datoteke/mreza_zracnih_luka.png) i [PDF izvještaj](datoteke/Graf_algoritmi_seminar_Leon_Serka.pdf).
 
 ## Provjera rezultata
 
