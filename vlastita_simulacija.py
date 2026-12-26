@@ -58,8 +58,12 @@ def main():
 
     velicine_a = simuliraj_obrnutim_redom(susjedi, prvo_a)
     velicine_c = simuliraj_obrnutim_redom(susjedi, prvo_c)
-    assert velicine_a == [6, 5, 3, 3, 2, 1, 0]
-    assert velicine_c == [6, 3, 3, 3, 2, 1, 0]
+    ocekivano_a = [6, 5, 3, 3, 2, 1, 0]
+    ocekivano_c = [6, 3, 3, 3, 2, 1, 0]
+
+    if velicine_a != ocekivano_a or velicine_c != ocekivano_c:
+        print("Rezultat simulacije razlikuje se od ručnog primjera.")
+        return
 
     print("Prvo uklonjen A:", velicine_a)
     print("Prvo uklonjen C:", velicine_c)

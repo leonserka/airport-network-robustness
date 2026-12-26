@@ -4,8 +4,8 @@ from statistics import mean
 
 import networkx as nx
 
-from izgradi_graf import izgradi_graf
-from pregled_podataka import putanja_izlaza, ucitaj_luke
+from izgradi_graf import ucitaj_graf
+from pregled_podataka import putanja_izlaza
 
 
 def generiraj_slucajnu_mrezu(graf, sjeme):
@@ -29,8 +29,7 @@ def procijeni_udaljenost(graf, sjeme):
     return zbroj_udaljenosti / broj_udaljenosti
 
 def main():
-    luke, _ = ucitaj_luke()
-    stvarni_graf = izgradi_graf(luke)
+    stvarni_graf = ucitaj_graf()
 
     udaljenosti = []
     grupiranja = []

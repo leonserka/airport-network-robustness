@@ -21,6 +21,11 @@ def izgradi_graf(luke):
     return graf
 
 
+def ucitaj_graf():
+    luke, _ = ucitaj_luke()
+    return izgradi_graf(luke)
+
+
 def segmenti_bridova(graf, polozaji):
     segmenti = []
 
@@ -82,8 +87,7 @@ def nacrtaj_mrezu(graf):
 
 
 def main():
-    luke, _ = ucitaj_luke()
-    graf = izgradi_graf(luke)
+    graf = ucitaj_graf()
     print("Vrhovi:", graf.number_of_nodes())
     print("Bridovi:", graf.number_of_edges())
     nacrtaj_mrezu(graf)

@@ -3,8 +3,8 @@ from collections import Counter
 import matplotlib.pyplot as plt
 import networkx as nx
 
-from izgradi_graf import izgradi_graf
-from pregled_podataka import putanja_izlaza, ucitaj_luke
+from izgradi_graf import ucitaj_graf
+from pregled_podataka import putanja_izlaza
 
 
 def osnovne_mjere(graf):
@@ -15,10 +15,7 @@ def osnovne_mjere(graf):
     return gustoca, broj_komponenti, len(najveca_komponenta)
 
 def ucitaj_stupnjeve(graf):
-    stupnjevi = []
-    for luka, stupanj in graf.degree():
-        stupnjevi.append(stupanj)
-    return stupnjevi
+    return [stupanj for _, stupanj in graf.degree()]
 
 def nacrtaj_raspodjelu_stupnjeva(stupnjevi):
     raspodjela = Counter(stupnjevi)
@@ -43,8 +40,7 @@ def udaljenosti_najvece_komponente(graf):
 
 
 def main():
-    luke, _ = ucitaj_luke()
-    graf = izgradi_graf(luke)
+    graf = ucitaj_graf()
     gustoca, broj_komponenti, velicina_najvece = osnovne_mjere(graf)
     print(f"Gustoća: {gustoca:.6f}")
     print("Broj povezanih komponenti:", broj_komponenti)

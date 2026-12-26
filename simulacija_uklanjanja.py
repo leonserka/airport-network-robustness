@@ -4,8 +4,8 @@ from time import perf_counter
 import matplotlib.pyplot as plt
 import networkx as nx
 
-from izgradi_graf import izgradi_graf
-from pregled_podataka import putanja_izlaza, ucitaj_luke
+from izgradi_graf import ucitaj_graf
+from pregled_podataka import putanja_izlaza
 from vlastita_simulacija import simuliraj_obrnutim_redom
 
 
@@ -34,6 +34,12 @@ def pronadi_prag(velicine):
             return broj_uklonjenih, velicina
 
 
+def slucajni_redoslijed(graf, sjeme):
+    redoslijed = list(graf.nodes())
+    random.Random(sjeme).shuffle(redoslijed)
+    return redoslijed
+
+
 def nacrtaj_krivulje(krivulje):
     plt.figure(figsize=(8, 4.5))
 
@@ -57,11 +63,7 @@ def nacrtaj_krivulje(krivulje):
     plt.close()
 
 def main():
-    luke, _ = ucitaj_luke()
-    graf = izgradi_graf(luke)
-
-    slucajni_redoslijed = list(graf.nodes())
-    random.Random(42).shuffle(slucajni_redoslijed)
+    graf = ucitaj_graf()
 
     stupnjevi = dict(graf.degree())
     redoslijed_po_stupnju = sorted(
@@ -79,7 +81,7 @@ def main():
     )
 
     scenariji = [
-        ("Slučajno", slucajni_redoslijed),
+        ("Slučajno", slucajni_redoslijed(graf, sjeme=42)),
         ("Prema početnom stupnju", redoslijed_po_stupnju),
         ("Prema početnoj međupoloženosti", redoslijed_po_medupolozenosti),
     ]
@@ -100,7 +102,9 @@ def main():
         vlastite_velicine = simuliraj_obrnutim_redom(susjedi, redoslijed)
         vrijeme_vlastito = perf_counter() - pocetak
 
-        assert vlastite_velicine == velicine, f"Razlika u scenariju: {naziv}"
+        if vlastite_velicine != velicine:
+            print(f"Rezultati se razlikuju u scenariju: {naziv}")
+            return
 
         print(f"\n{naziv} — poklapa se svih {len(velicine)} vrijednosti")
         print(f"NetworkX: {vrijeme_networkx:.3f} s")

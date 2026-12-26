@@ -1,23 +1,19 @@
 import csv
-import random
 from statistics import mean
 
-from izgradi_graf import izgradi_graf
-from pregled_podataka import putanja_izlaza, ucitaj_luke
-from simulacija_uklanjanja import pronadi_prag, simuliraj_uklanjanje
+from izgradi_graf import ucitaj_graf
+from pregled_podataka import putanja_izlaza
+from simulacija_uklanjanja import pronadi_prag, simuliraj_uklanjanje, slucajni_redoslijed
 
 
 def slucajni_prag(graf, sjeme):
-    redoslijed = list(graf.nodes())
-    random.Random(sjeme).shuffle(redoslijed)
-
+    redoslijed = slucajni_redoslijed(graf, sjeme)
     velicine = simuliraj_uklanjanje(graf, redoslijed)
     return pronadi_prag(velicine)
 
 
 def main():
-    luke, _ = ucitaj_luke()
-    graf = izgradi_graf(luke)
+    graf = ucitaj_graf()
     rezultati = []
 
     for sjeme in range(42, 62):
